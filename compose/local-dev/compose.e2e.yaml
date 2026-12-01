@@ -1,12 +1,12 @@
 # Env overrides for the dc-showcase e2e suite (dc-showcase-deployment/e2e).
 # Layered on compose.yaml by cmds/local-dev/up.sh --e2e:
-#   - sensors tick every 30s instead of their defaults (and start running)
+#   - sensors tick every 15s instead of their defaults (and start running)
 #   - only folders tagged argonath=e2e-testing are discovered and sent to
 #     the digital-dev showcase; dev (public-showcase-dev) and prod folders on
 #     the shared Preservica tenant are ignored
 x-e2e-env: &e2e-env
   ARGONATH_SENSORS_DEFAULT_RUNNING: "true"
-  ARGONATH_SENSOR_INTERVAL_SECONDS: "30"
+  ARGONATH_SENSOR_INTERVAL_SECONDS: "15"
   # e2e-testing-bronze: the suite's control folder, discovered but never published
   ARGONATH_DISCOVERY_TAGS: e2e-testing,e2e-testing-bronze
   DIGTK_SHOWCASE_PUBLISH_TAG: e2e-testing
