@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bridge
+spec:
+  # in-process partition waits assume a single replica
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bridge
+  template:
+    metadata:
+      labels:
+        app: bridge
+    spec:
+      containers:
+      - name: service
+        image: us-west1-docker.pkg.dev/argonath-508815/pub/bridge:main
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 3000
+        envFrom:
+          - configMapRef:
+              name: bridge-config
+          # API_KEYS: name=key pairs, e.g. samwise=<key>
+          - secretRef:
+              name: bridge-api-keys
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "100m"
+          limits:
+            memory: "1Gi"
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          periodSeconds: 30

@@ -51,6 +51,13 @@
       }]
     },
     {
+      "k8sName" : "bridge-api-keys",
+      "mappings" : [{
+        "gcsmName" : "libk8s-argonath-prod-bridge-api-keys",
+        "k8sProperty" : "API_KEYS"
+      }]
+    },
+    {
       "k8sName" : "samwise-api-key",
       "mappings" : [{
         "gcsmName" : "libk8s-argonath-prod-samwise-api-key",
@@ -135,6 +142,10 @@
     },
     {
       "path" : "kustomize/superset",
+      "group" : "anduin"
+    },
+    {
+      "path" : "kustomize/bridge",
       "group" : "anduin"
     }
   ]

@@ -227,6 +227,50 @@ services:
     ports:
       - "4000:4000"
 
+  # REST/MCP bridge to the workspace_pdf_remediation job (argonath services/bridge).
+  # Source is live-mounted and node --watch restarts on save; the image's
+  # /app/node_modules is kept, so rebuild only when dependencies change.
+  bridge:
+    image: ${IMAGE_ARGONATH_BRIDGE}
+    env_file:
+      - .env
+    environment:
+      - PORT=3000
+      - NODE_ENV=development
+      # REST clients, name=key pairs
+      - API_KEYS=${BRIDGE_API_KEYS:-samwise=dev}
+      - DAGSTER_URL=http://dagster-ui:3000/dagster
+      - DAGSTER_LOCATION=defs.py
+      - DAGSTER_REPOSITORY=__repository__
+      - DAGSTER_JOB=workspace_pdf_remediation
+      - CASK_API_URL=http://cask:3001/cask/api
+      # cask admin, see cmds/local-dev/init-services.sh
+      - CASK_SERVICE_USER=bridge
+      # trusted realms as issuer=client1|client2,...; when set it replaces the two below
+      - KEYCLOAK_TRUSTED=${BRIDGE_TRUSTED:-}
+      - KEYCLOAK_ISSUER=${OIDC_BASE_URL:-https://auth.library.ucdavis.edu/realms/internal}
+      # azp values accepted from KEYCLOAK_ISSUER: samwise plus the gateway's argonath client
+      # (used for local e2e logins); set BRIDGE_CLIENT_IDS= (empty) for any client
+      - KEYCLOAK_CLIENT_IDS=${BRIDGE_CLIENT_IDS-samwise,argonath}
+      - ALLOW_EMAIL_FALLBACK=${BRIDGE_ALLOW_EMAIL_FALLBACK:-false}
+      - MCP_ENABLED=true
+      - MCP_FETCH_HOSTS=${BRIDGE_MCP_FETCH_HOSTS:-}
+      - PUBLIC_CASK_URL=http://localhost:4000/cask
+      - PUBLIC_DAGSTER_URL=http://localhost:4000/dagster
+    volumes:
+      - ../../../argonath/services/bridge/index.js:/app/index.js
+      - ../../../argonath/services/bridge/package.json:/app/package.json
+      - ../../../argonath/services/bridge/src:/app/src
+      - ../../../argonath/services/bridge/bin:/app/bin
+    depends_on:
+      cask:
+        condition: service_started
+      dagster-ui:
+        condition: service_started
+    command: ["node", "--watch", "index.js"]
+    ports:
+      - "3002:3000"
+
   rabbitmq:
     image: rabbitmq:3.13-management
     ports:
