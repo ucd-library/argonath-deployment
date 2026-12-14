@@ -1,0 +1,13 @@
+[
+  {
+    "name": "kibana",
+    "title": "Elasticsearch Admin",
+    "subtitle": "Kibana",
+    "url": "${KIBANA_URL}",
+    "icon": "fas fa-chart-bar",
+    "color": "brand-secondary-70",
+    "role": "admin",
+    "internal": true,
+    "pathPrefix": "/kibana"
+  }
+]

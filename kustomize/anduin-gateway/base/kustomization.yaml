@@ -4,3 +4,9 @@ kind: Kustomization
 resources:
   - deployment.yaml
   - service.yaml
+
+# Extra home page links/proxies (Kibana); also mounted by local-dev compose
+configMapGenerator:
+  - name: anduin-gateway-services
+    files:
+      - additional-services.json

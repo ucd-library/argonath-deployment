@@ -221,9 +221,18 @@ services:
       - CASK_URL=http://cask:3001
       - DAGSTER_URL=http://dagster-ui:3000
       - ANDUIN_APP_URL=http://localhost:4000
+      # dc-showcase Kibana, proxied at /kibana
+      - ADDITIONAL_SERVICE_LINKS_CONFIG=/etc/anduin/additional-services.json
+      - KIBANA_URL=http://kibana:5601
+    volumes:
+      - ../../kustomize/anduin-gateway/base/additional-services.json:/etc/anduin/additional-services.json:ro
     depends_on:
       postgres:
         condition: service_healthy
+    networks:
+      - default
+      # reaches dc-showcase's kibana
+      - argonath-shared
     ports:
       - "4000:4000"
 

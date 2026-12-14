@@ -26,6 +26,8 @@ spec:
           value: "4000"
         - name: APP_NAME
           value: "Argonath"
+        - name: ADDITIONAL_SERVICE_LINKS_CONFIG
+          value: "/etc/anduin/additional-services.json"
         envFrom:
           - configMapRef:
               name: app-config
@@ -35,6 +37,10 @@ spec:
               name: oidc-client-secret
           - secretRef:
               name: jwt-secret
+        volumeMounts:
+        - name: services-config
+          mountPath: /etc/anduin
+          readOnly: true
         readinessProbe:
           httpGet:
             path: /
@@ -43,3 +49,7 @@ spec:
           timeoutSeconds: 2
           periodSeconds: 5
           failureThreshold: 1
+      volumes:
+      - name: services-config
+        configMap:
+          name: anduin-gateway-services
