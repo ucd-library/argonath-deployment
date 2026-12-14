@@ -30,7 +30,8 @@ USERNAME=${1:-$(whoami)}
 ./dc.sh exec -T cask cask -i admin auto-path load /tmp/auto-path-rules.json
 
 # install dc-showcase's dcf schema and gold seed files (hero banner, browse
-# by images; existing files are kept). Needs the dc-showcase stack up
+# by images; existing files are kept), plus its ES index configs under
+# gold elasticsearch/<version>/ for es_migrate_2_create_write_index. Needs the dc-showcase stack up
 # (dc-showcase-deployment/cmds/local-dev/up.sh); dc.sh has no -f, so run it
 # from dc-showcase's compose dir. dc-showcase-deployment is a sibling of
 # argonath-deployment, three levels up from here.
