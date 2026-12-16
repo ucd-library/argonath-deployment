@@ -7,8 +7,10 @@
       "platform" : "microk8s",
       "namespace" : "argonath-prod",
       "kubeconfig" : {
-        "secret" : "libk8s-argonath-prod-deployer",
-        "context" : "argonath-prod-deploy-context"
+        "roles" : {
+          "maintainer" : { "secret" : "kubeconfig-argonath-prod-maintainer" },
+          "admin" : { "secret" : "kubeconfig-argonath-prod-admin" }
+        }
       }
     }
   },
