@@ -1,0 +1,25 @@
+# Deletes expired remediation requests (/workspace/<user>/remediation-*),
+# see argonath services/bridge/bin/cleanup.js.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: bridge-cleanup
+spec:
+  schedule: "15 3 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: cleanup
+              image: us-west1-docker.pkg.dev/argonath-508815/pub/bridge:main
+              imagePullPolicy: Always
+              command: ["node", "bin/cleanup.js"]
+              envFrom:
+                - configMapRef:
+                    name: bridge-config

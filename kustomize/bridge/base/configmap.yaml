@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bridge-config
+data:
+  PORT: "3000"
+  MAX_UPLOAD_MB: "50"
+  MAX_FILES: "10"
+  DAGSTER_URL: "http://dagster-ui:3000/dagster"
+  DAGSTER_LOCATION: "defs.py"
+  DAGSTER_REPOSITORY: "__repository__"
+  # one run per PDF (argonath dagster/lib/pipeline_remediation.py)
+  DAGSTER_JOB: "workspace_pdf_remediation"
+  CASK_API_URL: "http://cask:3001/cask/api"
+  # must hold the cask admin role (argonath cmds/prod-init.sh SERVICE_ADMIN_USERS)
+  CASK_SERVICE_USER: "bridge"
+  # realms whose user tokens are accepted, as issuer=client1|client2 (azp), comma separated.
+  # samwise is the project client; ollama is Samwise's Open WebUI client, kept until it
+  # moves to samwise. Add MCP clients, or other realms, here.
+  KEYCLOAK_TRUSTED: "https://auth.library.ucdavis.edu/realms/internal=samwise|ollama"
+  ALLOW_EMAIL_FALLBACK: "false"
+  MCP_ENABLED: "true"
+  MCP_FETCH_HOSTS: ""
+  DEFAULT_RETENTION_DAYS: "7"
+  MAX_RETENTION_DAYS: "30"
+  PUBLIC_CASK_URL: "https://argonath.library.ucdavis.edu/cask"
+  PUBLIC_DAGSTER_URL: "https://argonath.library.ucdavis.edu/dagster"
+  DEFAULT_DOC_LANG: "en-US"

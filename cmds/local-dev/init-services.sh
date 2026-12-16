@@ -17,6 +17,7 @@ USERNAME=${1:-$(whoami)}
 ./dc.sh exec -T cask cask -i admin acl user-role-set $USERNAME admin
 ./dc.sh exec -T cask cask -i admin acl user-role-set dagster admin
 ./dc.sh exec -T cask cask -i admin acl user-role-set dcs-gateway admin
+./dc.sh exec -T cask cask -i admin acl user-role-set bridge admin
 
 # install digtk's pg schemas: collection_registry (collection registrations,
 # the queue/results store Dagster's item jobs use) and the reporting schema
