@@ -8,6 +8,22 @@ aggie-experts, whose anduin-platform prod runs on a docker-compose VM) — see
 All workloads in this repo schedule onto nodes labeled
 `intended-for=argonath-prod-backend`.
 
+## Cask network access
+
+Cask trusts the `x-anduin-user` header for identity, so it must only be
+reachable by trusted callers. Its Service is `ClusterIP`, and
+`kustomize/cask/base/network-policy.yaml` limits port 3001 to pods labeled
+`app` in: anduin-gateway, dcs-gateway, dcs-client, dcs-init, dagster,
+dagster-ui, dagster-daemon, dagster-celery-worker. A new cask caller needs
+its `app` label added there.
+
+The cluster must enforce NetworkPolicy (Dataplane V2 or network policy
+enabled), or the policy is silently ignored. Check with:
+
+```bash
+gcloud container clusters describe <cluster> --format='value(networkConfig.datapathProvider,networkPolicy)'
+```
+
 ## First deploy checklist
 
 1. Create every GCSM secret listed under `secrets.prod` in `.cork-kube-config`.
@@ -33,7 +49,9 @@ script baked into it (`cmds/prod-init.sh` in the argonath repo).
 
 1. Create the `libk8s-argonath-prod-cask-admin-users` GCSM secret: a comma
    separated list of the users to grant the cask `admin` role
-   (`dagster` and `dcs-gateway` are always granted it).
+   (`dagster` and `dcs-gateway` are always granted it; `dcs-gateway` is
+   used by the dc-showcase init Job and by dcs-client for collection
+   visibility ACLs, never by the public gateway).
 2. Deploy secrets: `cork-kube secrets deploy prod` (see cork-kube's own docs
    for exact invocation).
 3. Run the job:

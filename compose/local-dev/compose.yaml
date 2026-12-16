@@ -166,7 +166,7 @@ services:
       - CASKFS_HEADER_AUTH_HEADER=x-anduin-user
       - CASKFS_WEBAPP_PORT=3001
       - CASKFS_WEBAPP_PATH_PREFIX=/cask
-      - CASKFS_ACL_ENABLED=false
+      - CASKFS_ACL_ENABLED=true
       # CaskFS only RDF-indexes values matching CASKFS_FILTER_URI_MATCHES (see
       # docs/ld.md). /cask/find?subject=...&predicate=... ANDs two separate
       # lookups, so both the ark value and its https://schema.org/ark
