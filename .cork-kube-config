@@ -1,158 +1,196 @@
 {
-  "project" : "argonath",
-
-  "environments" : {
-    "prod" : {
-      "project" : "argonath-508815",
-      "platform" : "microk8s",
-      "namespace" : "argonath-prod",
-      "kubeconfig" : {
-        "roles" : {
-          "maintainer" : { "secret" : "kubeconfig-argonath-prod-maintainer" },
-          "admin" : { "secret" : "kubeconfig-argonath-prod-admin" }
+  "project": "argonath",
+  "environments": {
+    "prod": {
+      "project": "argonath-508815",
+      "platform": "microk8s",
+      "namespace": "argonath-prod",
+      "kubeconfig": {
+        "roles": {
+          "maintainer": {
+            "secret": "kubeconfig-argonath-prod-maintainer"
+          },
+          "admin": {
+            "secret": "kubeconfig-argonath-prod-admin"
+          }
         }
       }
     }
   },
-
-  "secrets" : {
-    "prod" : [
-    {
-      "k8sName" : "postgres-password",
-      "mappings" : [{
-        "gcsmName" : "libk8s-argonath-prod-pg-password",
-        "k8sProperty" : "POSTGRES_PASSWORD"
-      }]
-    },
-    {
-      "k8sName" : "dagster-postgres-password",
-      "mappings" : [{
-        "gcsmName" : "libk8s-argonath-prod-dagster-pg-password",
-        "k8sProperty" : "DAGSTER_POSTGRES_PASSWORD"
-      }]
-    },
-    {
-      "k8sName" : "superset-secret-key",
-      "mappings" : [{
-        "gcsmName" : "libk8s-argonath-prod-superset-key",
-        "k8sProperty" : "SUPERSET_SECRET_KEY"
-      }]
-    },
-    {
-      "k8sName" : "oidc-client-secret",
-      "mappings" : [{
-        "gcsmName" : "libk8s-argonath-prod-oidc-client-secret",
-        "k8sProperty" : "OIDC_CLIENT_SECRET"
-      }]
-    },
-    {
-      "k8sName" : "jwt-secret",
-      "mappings" : [{
-        "gcsmName" : "libk8s-argonath-prod-jwt-secret",
-        "k8sProperty" : "JWT_SECRET"
-      }]
-    },
-    {
-      "k8sName" : "bridge-api-keys",
-      "mappings" : [{
-        "gcsmName" : "libk8s-argonath-prod-bridge-api-keys",
-        "k8sProperty" : "API_KEYS"
-      }]
-    },
-    {
-      "k8sName" : "samwise-api-key",
-      "mappings" : [{
-        "gcsmName" : "libk8s-argonath-prod-samwise-api-key",
-        "k8sProperty" : "SAMWISE_API_KEY"
-      }]
-    },
-    {
-      "k8sName" : "preservica-username",
-      "mappings" : [{
-        "gcsmName" : "libk8s-argonath-prod-preservica-username",
-        "k8sProperty" : "PRESERVICA_USERNAME"
-      }]
-    },
-    {
-      "k8sName" : "preservica-password",
-      "mappings" : [{
-        "gcsmName" : "libk8s-argonath-prod-preservica-password",
-        "k8sProperty" : "PRESERVICA_PASSWORD"
-      }]
-    },
-    {
-      "k8sName" : "cask-admin-users",
-      "mappings" : [{
-        "gcsmName" : "libk8s-argonath-prod-cask-admin-users",
-        "k8sProperty" : "CASK_ADMIN_USERS"
-      }]
-    },
-    {
-      "k8sName" : "argonath-wildcard-tls",
-      "tls" : true,
-      "certGcsmName" : "library-tls-wildcard-cert",
-      "keyGcsmName" : "library-tls-wildcard-key"
-    }]
+  "secrets": {
+    "prod": [
+      {
+        "k8sName": "postgres-password",
+        "mappings": [
+          {
+            "gcsmName": "libk8s-argonath-prod-pg-password",
+            "k8sProperty": "POSTGRES_PASSWORD"
+          }
+        ]
+      },
+      {
+        "k8sName": "dagster-postgres-password",
+        "mappings": [
+          {
+            "gcsmName": "libk8s-argonath-prod-dagster-pg-password",
+            "k8sProperty": "DAGSTER_POSTGRES_PASSWORD"
+          }
+        ]
+      },
+      {
+        "k8sName": "superset-secret-key",
+        "mappings": [
+          {
+            "gcsmName": "libk8s-argonath-prod-superset-key",
+            "k8sProperty": "SUPERSET_SECRET_KEY"
+          }
+        ]
+      },
+      {
+        "k8sName": "oidc-client-secret",
+        "mappings": [
+          {
+            "gcsmName": "libk8s-argonath-prod-oidc-client-secret",
+            "k8sProperty": "OIDC_CLIENT_SECRET"
+          }
+        ]
+      },
+      {
+        "k8sName": "jwt-secret",
+        "mappings": [
+          {
+            "gcsmName": "libk8s-argonath-prod-jwt-secret",
+            "k8sProperty": "JWT_SECRET"
+          }
+        ]
+      },
+      {
+        "k8sName": "bridge-api-keys",
+        "mappings": [
+          {
+            "gcsmName": "libk8s-argonath-prod-bridge-api-keys",
+            "k8sProperty": "API_KEYS"
+          }
+        ]
+      },
+      {
+        "k8sName": "samwise-api-key",
+        "mappings": [
+          {
+            "gcsmName": "libk8s-argonath-prod-samwise-api-key",
+            "k8sProperty": "SAMWISE_API_KEY"
+          }
+        ]
+      },
+      {
+        "k8sName": "preservica-username",
+        "mappings": [
+          {
+            "gcsmName": "libk8s-argonath-prod-preservica-username",
+            "k8sProperty": "PRESERVICA_USERNAME"
+          }
+        ]
+      },
+      {
+        "k8sName": "preservica-password",
+        "mappings": [
+          {
+            "gcsmName": "libk8s-argonath-prod-preservica-password",
+            "k8sProperty": "PRESERVICA_PASSWORD"
+          }
+        ]
+      },
+      {
+        "k8sName": "cask-admin-users",
+        "mappings": [
+          {
+            "gcsmName": "libk8s-argonath-prod-cask-admin-users",
+            "k8sProperty": "CASK_ADMIN_USERS"
+          }
+        ]
+      },
+      {
+        "k8sName": "argonath-wildcard-tls",
+        "tls": true,
+        "certGcsmName": "library-tls-wildcard-cert",
+        "keyGcsmName": "library-tls-wildcard-key"
+      }
+    ]
   },
-
-  "services" : [
+  "services": [
     {
-      "path" : "kustomize/init"
+      "path": "kustomize/init"
     },
     {
-      "path" : "kustomize/app-env"
+      "path": "kustomize/app-env"
     },
     {
-      "path" : "kustomize/volumes/caskfs-volume",
-      "group" : "anduin"
+      "path": "kustomize/volumes/caskfs-volume",
+      "group": "anduin"
     },
     {
-      "path" : "kustomize/volumes/dagster-storage-volume",
-      "group" : "anduin"
+      "path": "kustomize/volumes/dagster-storage-volume",
+      "group": "anduin"
     },
     {
-      "path" : "kustomize/postgres",
-      "group" : "anduin"
+      "path": "kustomize/postgres",
+      "group": "anduin"
     },
     {
-      "path" : "kustomize/dagster-postgres",
-      "group" : "anduin"
+      "path": "kustomize/dagster-postgres",
+      "group": "anduin"
     },
     {
-      "path" : "kustomize/rabbitmq",
-      "group" : "anduin"
+      "path": "kustomize/rabbitmq",
+      "group": "anduin"
     },
     {
-      "path" : "kustomize/dagster/dagster-ui",
-      "group" : ["anduin", "dagster"]
+      "path": "kustomize/dagster/dagster-ui",
+      "group": [
+        "anduin",
+        "dagster"
+      ]
     },
     {
-      "path" : "kustomize/dagster/dagster-daemon",
-      "group" : ["anduin", "dagster"]
+      "path": "kustomize/dagster/dagster-daemon",
+      "group": [
+        "anduin",
+        "dagster"
+      ]
     },
     {
-      "path" : "kustomize/dagster/dagster-celery-worker",
-      "group" : ["anduin", "dagster"]
+      "path": "kustomize/dagster/dagster-celery-worker",
+      "group": [
+        "anduin",
+        "dagster"
+      ]
     },
     {
-      "path" : "kustomize/dagster/dagster-celery-llm-worker",
-      "group" : ["anduin", "dagster"]
+      "path": "kustomize/dagster/dagster-celery-llm-worker",
+      "group": [
+        "anduin",
+        "dagster"
+      ]
     },
     {
-      "path" : "kustomize/cask",
-      "group" : "anduin"
+      "path": "kustomize/cask",
+      "group": "anduin"
     },
     {
-      "path" : "kustomize/anduin-gateway",
-      "group" : "anduin"
+      "path": "kustomize/anduin-gateway",
+      "group": "anduin"
     },
     {
-      "path" : "kustomize/superset",
-      "group" : "anduin"
+      "path": "kustomize/superset",
+      "group": "anduin"
     },
     {
-      "path" : "kustomize/bridge",
-      "group" : "anduin"
+      "path": "kustomize/bridge",
+      "group": "anduin"
+    },
+    {
+      "path": "./networking/default-ns-isolation",
+      "group": "networking"
     }
   ]
 }

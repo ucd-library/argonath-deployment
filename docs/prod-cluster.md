@@ -12,7 +12,8 @@ All workloads in this repo schedule onto nodes labeled
 
 Cask trusts the `x-anduin-user` header for identity, so it must only be
 reachable by trusted callers. Its Service is `ClusterIP`, and
-`kustomize/cask/base/network-policy.yaml` limits port 3001 to pods labeled
+`networking/default-ns-isolation/cask-network-policy.yaml` (deployed with the
+`networking` group) limits port 3001 to pods labeled
 `app` in: anduin-gateway, dcs-gateway, dcs-client, dcs-init, dagster,
 dagster-ui, dagster-daemon, dagster-celery-worker. A new cask caller needs
 its `app` label added there.
