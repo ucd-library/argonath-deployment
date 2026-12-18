@@ -28,6 +28,8 @@ spec:
           value: "Argonath"
         - name: ADDITIONAL_SERVICE_LINKS_CONFIG
           value: "/etc/anduin/additional-services.json"
+        - name: KIBANA_URL
+          value: "http://dcs-kibana:5601"
         envFrom:
           - configMapRef:
               name: app-config

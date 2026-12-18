@@ -7,7 +7,6 @@ spec:
     spec:
       containers:
         - name: service
-          image: >-
-            us-west1-docker.pkg.dev/digital-ucdavis-edu/pub/argonath-worker:0.0.1
+          image: us-west1-docker.pkg.dev/digital-ucdavis-edu/pub/caskfs:0.6.0
       nodeSelector:
         intended-for: argonath-prod-backend

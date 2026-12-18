@@ -51,7 +51,7 @@ POSTGRES_VERSION=$(echo $JSON_DATA | jq -r ".builds[\"$ANDUIN_VERSION\"].postgre
 echo "Updating Argonath to version: $ARGONATH_VERSION (Anduin: $ANDUIN_VERSION, CaskFS: $CASKFS_VERSION, Postgres: $POSTGRES_VERSION)"
 
 edit anduin-gateway deployment "$ANDUIN_REGISTRY/auth-gateway:$ANDUIN_VERSION" service $ENVIRONMENT
-edit cask deployment "$ANDUIN_REGISTRY/argonath-worker:$ARGONATH_VERSION" service $ENVIRONMENT
+edit cask deployment "$ANDUIN_REGISTRY/caskfs:$CASKFS_VERSION" service $ENVIRONMENT
 edit dagster/dagster-ui deployment "$REGISTRY/argonath-worker:$ARGONATH_VERSION" service $ENVIRONMENT
 edit dagster/dagster-daemon deployment "$REGISTRY/argonath-worker:$ARGONATH_VERSION" service $ENVIRONMENT
 edit dagster/dagster-celery-worker deployment "$REGISTRY/argonath-worker:$ARGONATH_VERSION" service $ENVIRONMENT
