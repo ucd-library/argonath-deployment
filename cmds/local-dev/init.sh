@@ -2,7 +2,12 @@
 
 ROOT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 cd $ROOT_DIR
-USERNAME=${1:-$(whoami)}
+# CAS_ID from the shell, else local-dev .env
+ENV_FILE=$ROOT_DIR/../../compose/local-dev/.env
+if [[ -z "$CAS_ID" && -f $ENV_FILE ]]; then
+  CAS_ID=$(grep -E '^CAS_ID=' $ENV_FILE | cut -d= -f2-)
+fi
+USERNAME=${1:-${CAS_ID:-$(whoami)}}
 
 echo "Setting up local development environment for user: $USERNAME"
 
