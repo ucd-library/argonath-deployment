@@ -19,3 +19,5 @@ services:
     environment: *e2e-env
   dagster-celery-worker:
     environment: *e2e-env
+  dagster-celery-llm-worker:
+    environment: *e2e-env

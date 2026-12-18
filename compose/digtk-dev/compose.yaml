@@ -130,7 +130,14 @@ services:
         condition: service_started
       postgres:
         condition: service_healthy
-    command: ["dagster-celery", "worker", "start", "-A", "dagster_celery.app", "-y", "/opt/dagster/dagster_home/celery_config.yaml"]
+    command: ["dagster-celery", "worker", "start", "-A", "dagster_celery.app", "-y", "/opt/dagster/dagster_home/celery_config.yaml", "-q", "compute-worker"]
+
+  # Celery pool for ops that call the LLM (tagged dagster-celery/queue: llm-worker).
+  # One task per container; scale with `docker compose up --scale dagster-celery-llm-worker=N`.
+  dagster-celery-llm-worker:
+    extends:
+      service: dagster-celery-worker
+    command: ["dagster-celery", "worker", "start", "-A", "dagster_celery.app", "-y", "/opt/dagster/dagster_home/celery_config.yaml", "-q", "llm-worker"]
 
   cask:
     image: us-west1-docker.pkg.dev/argonath-508815/argo-dev/caskfs:dev

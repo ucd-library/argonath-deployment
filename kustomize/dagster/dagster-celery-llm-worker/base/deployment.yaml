@@ -1,0 +1,21 @@
+# Celery worker pool for ops that call the LLM (tagged dagster-celery/queue:
+# llm-worker, see argonath dagster/lib/utils.py LLM_OP_TAGS). Each replica runs one
+# task at a time (celery_config.yaml worker_concurrency: 1), so replicas is the cap on
+# concurrent Samwise calls from Dagster.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dagster-celery-llm-worker
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: dagster-celery-llm-worker
+  template:
+    metadata:
+      labels:
+        app: dagster-celery-llm-worker
+    spec:
+      containers:
+      - name: service
+        args: ["dagster-celery", "worker", "start", "-A", "dagster_celery.app", "-y", "/opt/dagster/dagster_home/celery_config.yaml", "-q", "llm-worker"]
